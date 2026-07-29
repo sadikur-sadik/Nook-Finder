@@ -2,7 +2,7 @@
 ### Find Your Next Productive Afternoon.
 A full-stack, industry-ready platform bridging the gap between remote workers and quiet, welcoming workspace "nooks" (independent cafés, public libraries, hotel lobbies, and study spaces).
 
-![NookFinder Homepage Preview](NookFinder-Frontend/public/image.png)
+![NookFinder Homepage Preview](public/image.png)
 
 ## 🔗 Resources & Live Links
 *   **Live Web Application:** [https://nook-finder.vercel.app](https://nook-finder.vercel.app)
