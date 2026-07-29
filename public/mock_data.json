@@ -1,0 +1,7 @@
+[
+  { "time": "9:00 AM", "checkins": 12, "wifiSpeed": 145, "noiseLevel": "Quiet", "date": "2026-07-27" },
+  { "time": "12:00 PM", "checkins": 24, "wifiSpeed": 130, "noiseLevel": "Moderate", "date": "2026-07-27" },
+  { "time": "3:00 PM", "checkins": 32, "wifiSpeed": 115, "noiseLevel": "Moderate", "date": "2026-07-27" },
+  { "time": "6:00 PM", "checkins": 19, "wifiSpeed": 142, "noiseLevel": "Quiet", "date": "2026-07-27" },
+  { "time": "9:00 PM", "checkins": 7, "wifiSpeed": 150, "noiseLevel": "Quiet", "date": "2026-07-27" }
+]
