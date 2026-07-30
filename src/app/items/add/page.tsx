@@ -352,9 +352,19 @@ export default function AddNookPage() {
 
       let backendSuccess = false;
       try {
+        const headers: Record<string, string> = {
+          'Content-Type': 'application/json'
+        };
+        const tokenRes = await fetch('/api/auth/token').catch(() => null);
+        const tokenData = tokenRes && tokenRes.ok ? await tokenRes.json().catch(() => null) : null;
+        const token = tokenData?.token;
+        if (token) {
+          headers['Authorization'] = `Bearer ${token}`;
+        }
+
         const backendResponse = await fetch(`${process.env.BACKEND_URL}/api/nooks`, {
           method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
+          headers,
           body: JSON.stringify(payload),
           credentials: 'include'
         });

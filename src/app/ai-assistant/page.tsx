@@ -81,8 +81,10 @@ export default function AIAssistantPage() {
         "Content-Type": "application/json"
       };
 
-      // Add Auth headers if session token is available
-      const token = (session as any)?.session?.token || (session as any)?.token;
+      // Retrieve JWT token from Better-Auth endpoint
+      const tokenRes = await fetch('/api/auth/token').catch(() => null);
+      const tokenData = tokenRes && tokenRes.ok ? await tokenRes.json().catch(() => null) : null;
+      const token = tokenData?.token;
       if (token) {
         headers['Authorization'] = `Bearer ${token}`;
       }
