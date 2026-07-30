@@ -23,7 +23,6 @@ import {
   Sparkles
 } from 'lucide-react';
 import { authClient } from '@/lib/auth-client';
-import { BACKEND_API_URL } from '@/lib/config';
 
 interface FeeConfiguration {
   type: "none" | "hourly" | "daily" | "weekly" | "monthly";
@@ -353,7 +352,7 @@ export default function AddNookPage() {
 
       let backendSuccess = false;
       try {
-        const backendResponse = await fetch(`${BACKEND_API_URL}/api/nooks`, {
+        const backendResponse = await fetch(`${process.env.BACKEND_URL}/api/nooks`, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify(payload),

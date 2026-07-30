@@ -28,7 +28,6 @@ import { authClient } from "@/lib/auth-client";
 import { Navbar } from "@/components/Navbar";
 import Footer from "@/components/home/Footer";
 import { TicketSkeleton } from '@/components/skeletons';
-import { BACKEND_API_URL } from "@/lib/config";
 
 // Booking document interface
 interface BookingDocument {
@@ -86,7 +85,7 @@ function MyTicketsContent() {
           headers['Authorization'] = `Bearer ${token}`;
         }
 
-        const res = await fetch(`${BACKEND_API_URL}/api/bookings/my-tickets`, {
+        const res = await fetch(`${process.env.BACKEND_URL}/api/bookings/my-tickets`, {
           method: "GET",
           headers,
           credentials: "include"

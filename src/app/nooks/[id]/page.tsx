@@ -1,5 +1,4 @@
 import NookDetailsClient from './NookDetailsClient';
-import { BACKEND_API_URL } from '@/lib/config';
 
 export default async function NookDetailsPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
@@ -9,7 +8,7 @@ export default async function NookDetailsPage({ params }: { params: Promise<{ id
 
   try {
     // Perform server-side fetch from the Express API endpoint
-    const res = await fetch(`${BACKEND_API_URL}/api/nooks/${id}`, {
+    const res = await fetch(`${process.env.BACKEND_URL}/api/nooks/${id}`, {
       cache: 'no-store'
     });
 

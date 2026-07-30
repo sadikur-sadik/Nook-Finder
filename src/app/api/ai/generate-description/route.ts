@@ -1,5 +1,4 @@
 import { NextRequest, NextResponse } from "next/server";
-import { BACKEND_API_URL } from "@/lib/config";
 
 export async function POST(req: NextRequest) {
   try {
@@ -20,7 +19,7 @@ export async function POST(req: NextRequest) {
       headers['cookie'] = cookieHeader;
     }
 
-    const backendUrl = BACKEND_API_URL;
+    const backendUrl = process.env.BACKEND_URL || 'http://localhost:5000';
     const res = await fetch(`${backendUrl}/api/ai/generate-description`, {
       method: 'POST',
       headers,

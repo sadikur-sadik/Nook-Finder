@@ -17,7 +17,6 @@ import { theme as themeMap } from "@/agent/theme";
 import { authClient } from "@/lib/auth-client";
 import { Navbar } from "@/components/Navbar";
 import Footer from "@/components/home/Footer";
-import { BACKEND_API_URL } from "@/lib/config";
 
 interface ChatMessage {
   id: string;
@@ -94,7 +93,7 @@ export default function AIAssistantPage() {
         content: msg.content
       }));
 
-      const res = await fetch(`${BACKEND_API_URL}/api/ai/chat`, {
+      const res = await fetch(`${process.env.BACKEND_URL}/api/ai/chat`, {
         method: "POST",
         headers,
         body: JSON.stringify({ 
