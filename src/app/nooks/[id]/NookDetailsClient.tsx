@@ -27,6 +27,7 @@ import { authClient } from "@/lib/auth-client";
 import { Navbar } from "@/components/Navbar";
 import Footer from "@/components/home/Footer";
 import { NookDetailsSkeleton } from '@/components/skeletons';
+import { BACKEND_API_URL } from "@/lib/config";
 
 interface Review {
   id: string;
@@ -122,7 +123,7 @@ export default function NookDetailsClient({ id, initialNook, initialError }: Noo
 
       setLoading(true);
       try {
-        const res = await fetch(`http://localhost:5000/api/nooks/${id}`);
+        const res = await fetch(`${BACKEND_API_URL}/api/nooks/${id}`);
         if (res.status === 404) {
           setError("Workspace not found. It may have been deleted.");
         } else if (!res.ok) {
@@ -169,7 +170,7 @@ export default function NookDetailsClient({ id, initialNook, initialError }: Noo
         headers['Authorization'] = `Bearer ${token}`;
       }
 
-      const res = await fetch("http://localhost:5000/api/bookings", {
+      const res = await fetch(`${BACKEND_API_URL}/api/bookings`, {
         method: "POST",
         headers,
         body: JSON.stringify({
