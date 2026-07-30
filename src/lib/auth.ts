@@ -1,7 +1,6 @@
 import { betterAuth } from "better-auth";
 import { MongoClient } from "mongodb";
 import { mongodbAdapter } from "better-auth/adapters/mongodb";
-import { jwt } from "better-auth/plugins";
 
 const uri = process.env.MONGODB_URI;
 if (!uri) {
@@ -18,15 +17,17 @@ export const auth = betterAuth({
   emailAndPassword: {
     enabled: true,
   },
+  session: {
+    jwt: {
+      enabled: true,
+    },
+  },
   socialProviders: {
     google: {
       clientId: process.env.GOOGLE_CLIENT_ID || "placeholder",
       clientSecret: process.env.GOOGLE_CLIENT_SECRET || "placeholder",
     },
   },
-  plugins: [
-    jwt()
-  ],
   secret: process.env.BETTER_AUTH_SECRET || "placeholder_secret",
   baseURL: process.env.BETTER_AUTH_URL,
 });
