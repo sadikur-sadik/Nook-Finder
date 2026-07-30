@@ -355,9 +355,7 @@ export default function AddNookPage() {
         const headers: Record<string, string> = {
           'Content-Type': 'application/json'
         };
-        const tokenRes = await fetch('/api/auth/token').catch(() => null);
-        const tokenData = tokenRes && tokenRes.ok ? await tokenRes.json().catch(() => null) : null;
-        const token = tokenData?.token;
+        const token = session?.session?.token;
         if (token) {
           headers['Authorization'] = `Bearer ${token}`;
         }

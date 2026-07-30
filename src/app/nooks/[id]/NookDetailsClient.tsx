@@ -5,7 +5,7 @@ import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { motion, AnimatePresence } from 'motion/react';
 import { toast } from 'react-toastify';
-import { 
+import {
   Wifi,
   Zap,
   Volume2,
@@ -112,7 +112,7 @@ export default function NookDetailsClient({ id, initialNook, initialError }: Noo
 
     async function fetchNookDetails() {
       if (!id) return;
-      
+
       const hex24Regex = /^[0-9a-fA-F]{24}$/;
       if (!hex24Regex.test(id)) {
         setError("Invalid workspace ID structure.");
@@ -164,9 +164,7 @@ export default function NookDetailsClient({ id, initialNook, initialError }: Noo
         "Content-Type": "application/json"
       };
 
-      const tokenRes = await fetch('/api/auth/token').catch(() => null);
-      const tokenData = tokenRes && tokenRes.ok ? await tokenRes.json().catch(() => null) : null;
-      const token = tokenData?.token;
+      const token = session?.session?.token;
       if (token) {
         headers['Authorization'] = `Bearer ${token}`;
       }
@@ -209,25 +207,25 @@ export default function NookDetailsClient({ id, initialNook, initialError }: Noo
     const amount = nook.fees.amount ?? 0;
     const currency = nook.fees.currency ? nook.fees.currency.toUpperCase() : "USD";
     const typeLabel = nook.fees.type === "hourly" ? "Hourly Pass"
-                    : nook.fees.type === "daily" ? "Daily Pass"
-                    : nook.fees.type === "weekly" ? "Weekly Pass"
-                    : nook.fees.type === "monthly" ? "Monthly Pass"
-                    : `${nook.fees.type} Pass`;
+      : nook.fees.type === "daily" ? "Daily Pass"
+        : nook.fees.type === "weekly" ? "Weekly Pass"
+          : nook.fees.type === "monthly" ? "Monthly Pass"
+            : `${nook.fees.type} Pass`;
     pricingText = `$${amount.toFixed(2)} ${currency} / ${typeLabel}`;
   }
 
   return (
     <div className={`min-h-screen ${themeMap.background} ${themeMap.text} transition-colors duration-200 flex flex-col justify-between`}>
-      
+
       {/* Shared Navigation Navbar */}
       <Navbar />
 
       {/* Page Body */}
       <main className="flex-grow max-w-7xl w-full mx-auto px-6 py-8">
-        
+
         {/* Back navigation */}
         <div className="mb-6">
-          <Link 
+          <Link
             href="/nooks"
             className="inline-flex items-center gap-1.5 text-xs font-bold text-slate-500 hover:text-teal-700 dark:hover:text-teal-400 transition-colors group"
           >
@@ -241,7 +239,7 @@ export default function NookDetailsClient({ id, initialNook, initialError }: Noo
 
         {/* Error Fallback Panel */}
         {!loading && error && (
-          <motion.div 
+          <motion.div
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
             className={`rounded-2xl border border-red-500/20 bg-red-50/5 dark:bg-red-955/5 p-8 flex flex-col items-center justify-center text-center space-y-4 max-w-xl mx-auto my-12`}
@@ -265,15 +263,15 @@ export default function NookDetailsClient({ id, initialNook, initialError }: Noo
         {/* Complete Details Presentation */}
         {!loading && !error && nook && (
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-            
+
             {/* LEFT COLUMN: Main Specifications */}
             <div className="lg:col-span-8 space-y-8">
-              
+
               {/* Media Gallery */}
               <div className="rounded-2xl w-full aspect-video md:aspect-[21/9] object-cover border border-slate-200 dark:border-slate-850 overflow-hidden relative shadow-sm">
-                <img 
-                  src={nook.imageUrl || "https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?q=80&w=600&auto=format&fit=crop"} 
-                  alt={nook.name} 
+                <img
+                  src={nook.imageUrl || "https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?q=80&w=600&auto=format&fit=crop"}
+                  alt={nook.name}
                   className="w-full h-full object-cover"
                 />
               </div>
@@ -284,7 +282,7 @@ export default function NookDetailsClient({ id, initialNook, initialError }: Noo
                   <h1 className="text-2xl md:text-3xl font-extrabold text-slate-900 dark:text-white tracking-tight">
                     {nook.name}
                   </h1>
-                  
+
                   {/* Rating indicator */}
                   <div className="px-3 py-1 rounded-full text-xs font-bold text-amber-500 bg-amber-500/10 border border-amber-500/20 flex items-center gap-1">
                     ★ {nook.rating || 4.8}
@@ -304,7 +302,7 @@ export default function NookDetailsClient({ id, initialNook, initialError }: Noo
 
               {/* Telemetry Specification Grid */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                
+
                 {/* Spec 1: Wifi */}
                 <div className={`p-4 rounded-2xl border ${themeMap.border} ${themeMap.surface} flex items-start gap-3 shadow-sm`}>
                   <div className="p-2 bg-teal-500/10 dark:bg-teal-400/10 rounded-xl text-teal-700 dark:text-teal-400">
@@ -400,7 +398,7 @@ export default function NookDetailsClient({ id, initialNook, initialError }: Noo
                 <h3 className="text-base font-bold text-slate-800 dark:text-slate-100">
                   Worker Telemetry & Reviews ({mockReviews.length})
                 </h3>
-                
+
                 <div className="space-y-4">
                   {mockReviews.map((rev) => (
                     <div key={rev.id} className={`p-4 rounded-xl border bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800 space-y-2`}>
@@ -426,7 +424,7 @@ export default function NookDetailsClient({ id, initialNook, initialError }: Noo
             {/* RIGHT COLUMN: Sticky Reservation Card */}
             <div className="lg:col-span-4 lg:sticky lg:top-24 space-y-4">
               <div className={`rounded-2xl border bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-850 p-6 shadow-sm`}>
-                
+
                 {/* Dynamic pricing display */}
                 <div className="pb-4 border-b border-slate-100 dark:border-slate-800/60">
                   <span className="text-[10px] uppercase tracking-widest font-extrabold text-slate-400 block mb-1">
@@ -454,11 +452,10 @@ export default function NookDetailsClient({ id, initialNook, initialError }: Noo
                   onClick={() => setBookingModalOpen(true)}
                   whileHover={{ scale: 1.01 }}
                   whileTap={{ scale: 0.99 }}
-                  className={`w-full py-3.5 px-4 rounded-xl font-extrabold text-sm shadow-md transition-colors cursor-pointer flex items-center justify-center gap-2 ${
-                    theme === 'dark'
-                      ? 'bg-emerald-400 hover:bg-emerald-500 text-slate-950 shadow-emerald-400/10'
-                      : 'bg-emerald-600 hover:bg-emerald-700 text-white shadow-emerald-700/10'
-                  }`}
+                  className={`w-full py-3.5 px-4 rounded-xl font-extrabold text-sm shadow-md transition-colors cursor-pointer flex items-center justify-center gap-2 ${theme === 'dark'
+                    ? 'bg-emerald-400 hover:bg-emerald-500 text-slate-950 shadow-emerald-400/10'
+                    : 'bg-emerald-600 hover:bg-emerald-700 text-white shadow-emerald-700/10'
+                    }`}
                 >
                   <CheckCircle2 className="w-4 h-4" />
                   Book Place / Secure Pass
@@ -482,7 +479,7 @@ export default function NookDetailsClient({ id, initialNook, initialError }: Noo
       <AnimatePresence>
         {bookingModalOpen && nook && (
           <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
-            
+
             {/* Modal Backdrop overlay */}
             <motion.div
               initial={{ opacity: 0 }}
@@ -499,7 +496,7 @@ export default function NookDetailsClient({ id, initialNook, initialError }: Noo
               exit={{ opacity: 0, scale: 0.95, y: 20 }}
               className={`relative w-full max-w-md rounded-3xl border ${themeMap.border} ${themeMap.surface} p-6 shadow-2xl z-10 space-y-6 overflow-hidden`}
             >
-              
+
               {/* Header */}
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-2">
@@ -508,7 +505,7 @@ export default function NookDetailsClient({ id, initialNook, initialError }: Noo
                     Secure Workspace Reservation
                   </h3>
                 </div>
-                <button 
+                <button
                   onClick={() => setBookingModalOpen(false)}
                   className="p-1.5 rounded-full hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors text-slate-400 cursor-pointer"
                 >
@@ -574,11 +571,10 @@ export default function NookDetailsClient({ id, initialNook, initialError }: Noo
                     disabled={isSubmittingBooking}
                     whileHover={{ scale: 1.01 }}
                     whileTap={{ scale: 0.99 }}
-                    className={`w-full py-3 px-4 rounded-xl font-extrabold text-xs shadow-md transition-colors cursor-pointer flex items-center justify-center gap-2 ${
-                      theme === 'dark'
-                        ? 'bg-emerald-400 hover:bg-emerald-500 text-slate-950'
-                        : 'bg-emerald-600 hover:bg-emerald-700 text-white'
-                    } disabled:opacity-50`}
+                    className={`w-full py-3 px-4 rounded-xl font-extrabold text-xs shadow-md transition-colors cursor-pointer flex items-center justify-center gap-2 ${theme === 'dark'
+                      ? 'bg-emerald-400 hover:bg-emerald-500 text-slate-950'
+                      : 'bg-emerald-600 hover:bg-emerald-700 text-white'
+                      } disabled:opacity-50`}
                   >
                     {isSubmittingBooking ? (
                       <>

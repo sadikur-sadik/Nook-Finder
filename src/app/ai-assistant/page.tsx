@@ -81,10 +81,7 @@ export default function AIAssistantPage() {
         "Content-Type": "application/json"
       };
 
-      // Retrieve JWT token from Better-Auth endpoint
-      const tokenRes = await fetch('/api/auth/token').catch(() => null);
-      const tokenData = tokenRes && tokenRes.ok ? await tokenRes.json().catch(() => null) : null;
-      const token = tokenData?.token;
+      const token = session?.session?.token;
       if (token) {
         headers['Authorization'] = `Bearer ${token}`;
       }

@@ -255,15 +255,23 @@ export async function DELETE(req: Request) {
     }
 
     const { ObjectId } = require("mongodb");
-    if (!ObjectId.isValid(id)) {
-      return NextResponse.json({ error: "Invalid nook ID format" }, { status: 400 });
-    }
+    let nookQuery: any = { _id: id };
+    try {
+      if (ObjectId.isValid(id)) {
+        nookQuery = {
+          $or: [
+            { _id: id },
+            { _id: new ObjectId(id) }
+          ]
+        };
+      }
+    } catch (_) {}
 
     const client = await clientPromise;
     const db = client.db("nookfinder");
 
     const nooksCollection = db.collection("nooks");
-    const nook = await nooksCollection.findOne({ _id: new ObjectId(id) });
+    const nook = await nooksCollection.findOne(nookQuery);
 
     if (!nook) {
       return NextResponse.json({ error: "Nook not found" }, { status: 404 });
@@ -274,7 +282,7 @@ export async function DELETE(req: Request) {
       return NextResponse.json({ error: "Forbidden: You are not the owner of this workspace" }, { status: 403 });
     }
 
-    const result = await nooksCollection.deleteOne({ _id: new ObjectId(id) });
+    const result = await nooksCollection.deleteOne(nookQuery);
     if (result.deletedCount === 1) {
       return NextResponse.json({
         success: true,
@@ -320,15 +328,23 @@ export async function PUT(req: Request) {
     }
 
     const { ObjectId } = require("mongodb");
-    if (!ObjectId.isValid(id)) {
-      return NextResponse.json({ error: "Invalid nook ID format" }, { status: 400 });
-    }
+    let nookQuery: any = { _id: id };
+    try {
+      if (ObjectId.isValid(id)) {
+        nookQuery = {
+          $or: [
+            { _id: id },
+            { _id: new ObjectId(id) }
+          ]
+        };
+      }
+    } catch (_) {}
 
     const client = await clientPromise;
     const db = client.db("nookfinder");
 
     const nooksCollection = db.collection("nooks");
-    const nook = await nooksCollection.findOne({ _id: new ObjectId(id) });
+    const nook = await nooksCollection.findOne(nookQuery);
 
     if (!nook) {
       return NextResponse.json({ error: "Nook not found" }, { status: 404 });
@@ -359,7 +375,7 @@ export async function PUT(req: Request) {
       }
     };
 
-    const result = await nooksCollection.updateOne({ _id: new ObjectId(id) }, updateDoc);
+    const result = await nooksCollection.updateOne(nookQuery, updateDoc);
     if (result.matchedCount === 1) {
       return NextResponse.json({
         success: true,

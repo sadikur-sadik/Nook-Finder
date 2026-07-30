@@ -80,9 +80,7 @@ function MyTicketsContent() {
     async function fetchMyTickets() {
       try {
         const headers: Record<string, string> = {};
-        const tokenRes = await fetch('/api/auth/token').catch(() => null);
-        const tokenData = tokenRes && tokenRes.ok ? await tokenRes.json().catch(() => null) : null;
-        const token = tokenData?.token;
+        const token = session?.session?.token;
         if (token) {
           headers['Authorization'] = `Bearer ${token}`;
         }
